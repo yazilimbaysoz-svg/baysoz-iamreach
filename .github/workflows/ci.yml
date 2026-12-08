@@ -32,23 +32,23 @@ jobs:
           uv pip install pytest ruff semgrep
 
       - name: Unit tests
-        run: uv run pytest -q
+        run: uv run --no-sync pytest -q
 
       - name: Static analysis (ruff)
-        run: uv run ruff check --select E,F,W,S,B .
+        run: uv run --no-sync ruff check --select E,F,W,S,B .
 
       - name: Security scan (semgrep)
-        run: uv run semgrep --config p/default --error .
+        run: uv run --no-sync semgrep --config p/default --error .
 
       - name: Self-scan demo fixture (SARIF artifact)
         run: >-
-          uv run iamreach scan tests/fixtures/escalation_chain.json
+          uv run --no-sync iamreach scan tests/fixtures/escalation_chain.json
           --format sarif --fail-on none --output iamreach.sarif
 
       - name: Verify the CI gate trips on the critical chain
         run: |
           set +e
-          uv run iamreach scan tests/fixtures/escalation_chain.json --format json --fail-on critical
+          uv run --no-sync iamreach scan tests/fixtures/escalation_chain.json --format json --fail-on critical
           code=$?
           set -e
           test "$code" -eq 1
