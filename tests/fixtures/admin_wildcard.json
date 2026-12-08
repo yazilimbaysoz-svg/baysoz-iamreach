@@ -1,0 +1,23 @@
+{
+  "document": "adversarial fixture: wildcard administrator, Baysöz Labs <baysozlabs@proton.me>",
+  "identities": [
+    {
+      "type": "user",
+      "name": "legacy-root-user",
+      "account": "333333333333",
+      "policies": [
+        {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "Everything",
+              "Effect": "Allow",
+              "Action": "*",
+              "Resource": "*"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

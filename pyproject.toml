@@ -1,0 +1,69 @@
+# baysoz-iamreach — maintained by Baysöz Labs <baysozlabs@proton.me>
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baysoz-iamreach"
+version = "1.0.0"
+description = "Offline AWS IAM effective-permissions and privilege-escalation-path oracle with deterministic text, JSON and SARIF 2.1.0 CI gates — Baysöz Labs <baysozlabs@proton.me>"
+readme = "README.md"
+requires-python = ">=3.13"
+license = { text = "MIT" }
+authors = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+maintainers = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+keywords = [
+    "appsec",
+    "aws",
+    "iam",
+    "privilege-escalation",
+    "red-team",
+    "sarif",
+    "ci",
+    "security",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3"]
+
+[project.scripts]
+iamreach = "baysoz_iamreach.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-iamreach"
+Repository = "https://github.com/yazilimbaysoz-svg/baysoz-iamreach"
+Security = "https://github.com/yazilimbaysoz-svg/baysoz-iamreach/security/policy"
+"Company" = "Baysöz Labs <baysozlabs@proton.me>"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/baysoz_iamreach"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S108", "S311", "B017"]
+"tests/fixtures/**" = ["S105", "S106"]

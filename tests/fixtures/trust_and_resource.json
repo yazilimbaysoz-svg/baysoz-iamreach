@@ -1,0 +1,53 @@
+{
+  "document": "adversarial fixture: confused deputy trust + wildcard bucket policy, Baysöz Labs <baysozlabs@proton.me>",
+  "identities": [
+    {
+      "type": "role",
+      "name": "cross-account-role",
+      "account": "444444444444",
+      "trust_policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "arn:aws:iam::999999999999:root"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      }
+    },
+    {
+      "type": "role",
+      "name": "anyone-role",
+      "account": "444444444444",
+      "trust_policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": "*",
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      }
+    }
+  ],
+  "resource_policies": [
+    {
+      "resource": "arn:aws:s3:::public-artifacts/*",
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": "*",
+            "Action": "s3:GetObject",
+            "Resource": "arn:aws:s3:::public-artifacts/*"
+          }
+        ]
+      }
+    }
+  ]
+}

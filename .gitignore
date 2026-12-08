@@ -1,0 +1,19 @@
+# baysoz-iamreach — maintained by Baysöz Labs <baysozlabs@proton.me>
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+.pytest_cache/
+.ruff_cache/
+.semgrep/
+.coverage
+.coverage.*
+htmlcov/
+*.sarif
+*.out
+.DS_Store

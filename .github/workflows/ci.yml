@@ -1,0 +1,62 @@
+# baysoz-iamreach — maintained by Baysöz Labs <baysozlabs@proton.me>
+name: ci
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gates:
+    name: Tests, Ruff and Semgrep
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86  # v5
+        with:
+          python-version: "3.13"
+
+      - name: Create environment and install
+        run: |
+          uv venv
+          uv pip install -e .
+          uv pip install pytest ruff semgrep
+
+      - name: Unit tests
+        run: uv run pytest -q
+
+      - name: Static analysis (ruff)
+        run: uv run ruff check --select E,F,W,S,B .
+
+      - name: Security scan (semgrep)
+        run: uv run semgrep --config p/default --error .
+
+      - name: Self-scan demo fixture (SARIF artifact)
+        run: >-
+          uv run iamreach scan tests/fixtures/escalation_chain.json
+          --format sarif --fail-on none --output iamreach.sarif
+
+      - name: Verify the CI gate trips on the critical chain
+        run: |
+          set +e
+          uv run iamreach scan tests/fixtures/escalation_chain.json --format json --fail-on critical
+          code=$?
+          set -e
+          test "$code" -eq 1
+
+      - name: Upload SARIF artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: iamreach-sarif
+          path: iamreach.sarif
+          if-no-files-found: ignore
